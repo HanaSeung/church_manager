@@ -81,8 +81,17 @@
     + "#sermonRoot .sp-cprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}#sermonRoot .sp-cplab{font-size:11px;font-weight:700;color:#93a096;min-width:32px}#sermonRoot .sp-cpsel{border:1px solid #e3e8e2;background:#f6f8f5;color:#1f2421;border-radius:9px;padding:8px 10px;font-size:13.5px;font-weight:600;font-family:inherit}#sermonRoot .sp-cpin{flex:1;min-width:92px;border:1px solid #e3e8e2;background:#f6f8f5;color:#1f2421;border-radius:9px;padding:8px 11px;font-size:14px;font-weight:600;font-family:inherit}#sermonRoot .sp-cpin:focus{outline:none;border-color:#3f7d5c}#sermonRoot .sp-cpgo{border:1px solid #3f7d5c;background:#3f7d5c;color:#fff;font-weight:700;border-radius:9px;padding:8px 15px;font-size:13px;cursor:pointer}#sermonRoot .sp-cpgo:hover{background:#2f6147}#sermonRoot .sp-cpv{display:inline-flex;align-items:center;gap:6px;font-size:13px;cursor:pointer}#sermonRoot .sp-mini{border:1px solid #e3e8e2;background:#f6f8f5;color:#1f2421;font-weight:600;border-radius:8px;padding:6px 11px;font-size:12.5px;cursor:pointer}#sermonRoot .sp-mini:hover{border-color:#3f7d5c;color:#2f6147}#sermonRoot .sp-cpcopy{flex:0 0 auto}"
     + "#sermonRoot .sp-cpwrap{display:flex;flex-direction:column;height:100%;min-height:0}#sermonRoot .sp-cpout{flex:1;min-height:120px;resize:none;margin-bottom:0}"
     + "#sermonRoot .sp-hdiv{flex:0 0 auto;height:7px;cursor:row-resize;background:#e0e5df;position:relative}#sermonRoot .sp-hdiv::after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:2px;width:34px;border-radius:2px;background:#9aa89e}#sermonRoot .sp-hdiv:hover{background:#e5f0e8}"
-    + "#sermonRoot .sp-info{flex:0 0 auto;height:230px;display:flex;flex-direction:column;background:#f6f8f5}#sermonRoot .sp-ihd{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid #eef1ec}#sermonRoot .sp-it{font-weight:700;font-size:13px;color:#2f6147}#sermonRoot .sp-isub{font-size:11.5px;color:#93a096}#sermonRoot .sp-ix{border:0;background:transparent;color:#93a096;font-size:15px;cursor:pointer;padding:2px 6px;border-radius:6px}#sermonRoot .sp-ix:hover{color:#1f2421;background:#eef1ec}#sermonRoot .sp-ibody{flex:1;overflow:auto;padding:13px 16px}"
+    + "#sermonRoot .sp-info{flex:0 0 auto;height:230px;display:flex;flex-direction:column;background:#f6f8f5}#sermonRoot .sp-ihd{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid #eef1ec}#sermonRoot .sp-it{font-weight:700;font-size:13px;color:#2f6147}#sermonRoot .sp-isub{font-size:11.5px;color:#93a096}#sermonRoot .sp-ix{border:0;background:transparent;color:#93a096;font-size:15px;cursor:pointer;padding:2px 6px;border-radius:6px}#sermonRoot .sp-ix:hover{color:#1f2421;background:#eef1ec}#sermonRoot .sp-ibody{flex:1;min-height:0;overflow:hidden;padding:13px 16px;display:flex;flex-direction:column}"
+    + "#sermonRoot .sp-itc{flex:1;min-height:0;overflow:auto}"
+    + "#sermonRoot .w.sp-wsel,#sermonRoot .sp-wt.sp-wsel{background:#ffe6a0;border-radius:3px;box-shadow:inset 0 -2px 0 #e0b73f}"
+    + "#sermonRoot .sp-sense{margin-top:11px;border:1px solid #e3e8e2;border-radius:10px;background:#fff;padding:10px 12px}#sermonRoot .sp-senshd{font-size:11px;font-weight:700;color:#93a096;margin-bottom:7px}#sermonRoot .sp-sensr{font-size:13px;line-height:1.6;margin:4px 0;color:#1f2421}#sermonRoot .sp-sensr b{color:#2f6147}#sermonRoot .sp-cav{margin-top:9px;padding-top:8px;border-top:1px dashed #e3e8e2;font-size:11.5px;color:#93a096;line-height:1.6}"
     + "#sermonRoot .sp-iw{font-weight:700;font-size:18px;margin-bottom:2px}#sermonRoot .sp-iref{font-size:11.5px;color:#93a096;font-weight:600;margin-bottom:12px}#sermonRoot .sp-irow{display:flex;gap:10px;margin:7px 0;font-size:14px}#sermonRoot .sp-irow .k{flex:0 0 52px;font-size:12px;font-weight:700;color:#93a096}#sermonRoot .sp-irow .v{flex:1;line-height:1.6}#sermonRoot .sp-icode{color:#2f6147;font-weight:700}#sermonRoot .sp-iempty{color:#93a096;font-size:12.5px;text-align:center;padding:26px 10px;line-height:1.7}"
+    + "#sermonRoot .sp-ihead{display:flex;align-items:flex-end;gap:10px;margin-bottom:2px}#sermonRoot .sp-iorig{font-size:24px;font-weight:700;line-height:1.15;color:#1f2421}#sermonRoot .sp-itr{font-size:12.5px;color:#68766c;padding-bottom:3px}#sermonRoot .sp-itr b{color:#1f2421}#sermonRoot .sp-iwd{font-size:12px;color:#93a096;margin-bottom:10px}#sermonRoot .sp-iwd b{color:#2f6147;font-size:13px}"
+    + "#sermonRoot .sp-itabs{display:flex;gap:3px;background:#eef1ec;padding:3px;border-radius:9px;margin-bottom:11px}#sermonRoot .sp-itab{flex:1;border:0;background:transparent;color:#68766c;font-family:inherit;font-weight:700;font-size:12px;padding:6px 4px;border-radius:7px;cursor:pointer;white-space:nowrap}#sermonRoot .sp-itab:hover{color:#2f6147}#sermonRoot .sp-itab.on{background:#fff;color:#2f6147;box-shadow:0 1px 2px rgba(24,40,30,.12)}"
+    + "#sermonRoot .sp-idef{font-size:16px;font-weight:700;line-height:1.5;color:#1f2421;margin:2px 0 11px}"
+    + "#sermonRoot .sp-itbl{border:1px solid #e3e8e2;border-radius:10px;overflow:hidden;background:#fff}#sermonRoot .sp-itr2{display:flex;gap:9px;padding:8px 11px;border-bottom:1px solid #eef1ec}#sermonRoot .sp-itr2:last-child{border-bottom:0}#sermonRoot .sp-itk{flex:0 0 62px;font-size:11.5px;font-weight:700;color:#93a096}#sermonRoot .sp-itv{flex:1;font-size:13.5px;font-weight:600;line-height:1.5}"
+    + "#sermonRoot .sp-idict{font-size:13.5px;line-height:1.75}#sermonRoot .sp-idict.clip{max-height:150px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}#sermonRoot .sp-imore{width:100%;margin-top:8px;border:1px solid #e3e8e2;background:#fff;color:#2f6147;font-family:inherit;font-weight:700;font-size:12.5px;border-radius:9px;padding:8px;cursor:pointer}#sermonRoot .sp-imore:hover{border-color:#3f7d5c}"
+    + "#sermonRoot .sp-iocn{font-size:12px;color:#68766c;margin-bottom:8px}#sermonRoot .sp-iocn b{color:#2f6147}#sermonRoot .sp-ocr{display:flex;gap:9px;padding:7px 2px;border-bottom:1px solid #eef1ec;cursor:pointer}#sermonRoot .sp-ocr:hover{background:#f3f5f2}#sermonRoot .sp-ocref{flex:0 0 58px;font-size:11.5px;font-weight:700;color:#2f6147;font-variant-numeric:tabular-nums;padding-top:2px}#sermonRoot .sp-octx{flex:1;font-size:13px;line-height:1.6}#sermonRoot mark.oc{background:#ffe6a0;border-radius:3px;padding:0 2px;font-weight:700;box-shadow:inset 0 -2px 0 #e0b73f}"
     + "#sermonRoot .sp-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);background:#1f2421;color:#fff;font-size:13px;font-weight:600;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:4100}#sermonRoot .sp-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}"
     + "@media (max-width:860px){#sermonRoot .sp-ws{grid-template-columns:1fr}#sermonRoot .sp-div{display:none}}";
 
@@ -209,6 +218,7 @@
       }
       g.innerHTML = html;
       g.onclick = gridClick;
+      reapplyWordMark();                                // 재렌더(원전분해 토글 등) 후 선택 단어 표시 복원
       initHeadSortable(head);
     }
   }
@@ -227,9 +237,28 @@
   function gridClick(e) {
     var w = e.target.closest ? e.target.closest(".w.has") : null;
     var t = e.target.closest ? e.target.closest(".sp-wt") : null;
-    if (w) { var cell = e.target.closest("[data-n]"); if (cell) selectVerse(+cell.dataset.n); openLexInfo(w.getAttribute("data-code"), (w.textContent || "").trim()); return; }
-    if (t) { selectVerse(+t.dataset.v); openWjInfo(+t.dataset.v, +t.dataset.i); return; }
+    if (w) { var cell = e.target.closest("[data-n]"); if (cell) selectVerse(+cell.dataset.n); markWord(w); openLexInfo(w.getAttribute("data-code"), (w.textContent || "").trim()); return; }
+    if (t) { selectVerse(+t.dataset.v); markWord(t); openWjInfo(+t.dataset.v, +t.dataset.i); return; }
     var c = e.target.closest ? e.target.closest("[data-n]") : null; if (c) selectVerse(parseInt(c.dataset.n, 10));
+  }
+  /* 선택한 단어 본문 하이라이트 — 정보 창에 보는 동안 유지, 다른 단어를 누르면 해제 */
+  var selWord = null;                                  // {v, ci, wi, code} — 본문 재렌더 후 복원용
+  function clearWordMark() { if (root) root.querySelectorAll(".sp-wsel").forEach(function (x) { x.classList.remove("sp-wsel"); }); selWord = null; }
+  function markWord(el) {
+    clearWordMark();
+    if (!el) return;
+    el.classList.add("sp-wsel");
+    var cell = el.closest ? el.closest(".sp-gc") : null; if (!cell) return;   // 병행 그리드에서만 위치 기억
+    var v = +cell.getAttribute("data-n");
+    var cells = root.querySelectorAll("#spGrid .sp-gc[data-n='" + v + "']");
+    var ws = cell.querySelectorAll(".w");
+    selWord = { v: v, ci: [].indexOf.call(cells, cell), wi: [].indexOf.call(ws, el), code: el.getAttribute("data-code") };
+  }
+  function reapplyWordMark() {
+    if (!selWord || selWord.ci < 0 || selWord.wi < 0) return;
+    var cell = root.querySelectorAll("#spGrid .sp-gc[data-n='" + selWord.v + "']")[selWord.ci]; if (!cell) return;
+    var el = cell.querySelectorAll(".w")[selWord.wi];
+    if (el && el.getAttribute("data-code") === selWord.code) el.classList.add("sp-wsel");   // 열 구성이 바뀌었으면 복원 안 함
   }
   function markRow() {
     root.querySelectorAll(".sp-row-sel").forEach(function (el) { el.classList.remove("sp-row-sel"); });
@@ -419,31 +448,283 @@
     });
   }
 
-  /* ---------- 정보 패널 ---------- */
-  function showInfo(word, ref, rows) {
-    $("#spISub").textContent = ref || "";
-    var h = "<div class='sp-iw'>" + esc(word) + "</div>" + (ref ? "<div class='sp-iref'>" + esc(ref) + "</div>" : "");
-    rows.forEach(function (r) { h += "<div class='sp-irow'><span class='k'>" + esc(r[0]) + "</span><span class='v" + (r[2] ? " " + r[2] : "") + "'>" + r[1] + "</span></div>"; });
-    $("#spIBody").innerHTML = h;
+  /* ---------- 정보 패널 (원어 통합: 뜻·문법·사전·용례) ---------- */
+  var iSt = { code: null, word: "", ref: "", tok: null, lex: null, tab: "mean" };
+  var LEXIDX = null, idxBusy = false, idxWait = [];
+  var OCC_MAX = 200;                                   // 한 번에 표시할 최대 용례 절 수
+
+  function clearInfo() {
+    iSt = { code: null, word: "", ref: "", tok: null, lex: null, tab: iSt ? iSt.tab : "mean" };   // 보던 탭 유지
+    clearWordMark();
+    $("#spISub").textContent = "원어·원전분해에서 단어를 누르면 여기에 표시됩니다";
+    $("#spIBody").innerHTML = "<div class='sp-iempty'>아직 선택한 단어가 없습니다.<br>왼쪽에서 <b>원어</b> 단어나 <b>원전분해</b> 항목을 눌러 보세요.</div>";
   }
-  function clearInfo() { $("#spISub").textContent = "원어·원전분해에서 단어를 누르면 여기에 표시됩니다"; $("#spIBody").innerHTML = "<div class='sp-iempty'>아직 선택한 단어가 없습니다.<br>왼쪽에서 <b>원어</b> 단어나 <b>원전분해</b> 항목을 눌러 보세요.</div>"; }
+  // 원어사전 원문 파싱: "원어^<font>음역</font><br><font>뜻</font><br><br>해설…"
+  function lexParse(raw) {
+    if (!raw) return null;
+    var s = String(raw), i = s.indexOf("^");
+    var head = i >= 0 ? s.slice(0, i) : "", body = i >= 0 ? s.slice(i + 1) : s;
+    var fonts = body.match(/<font[^>]*>[\s\S]*?<\/font>/g) || [];
+    function tx(x) { return x ? x.replace(/<[^>]*>/g, "").trim() : ""; }
+    return { h: head.replace(/<[^>]*>/g, "").trim(), t: tx(fonts[0]), g: tx(fonts[1]), body: body };
+  }
+  // 문법 파싱 분해 (히브리=어간·시상 / 헬라=시제·태·법)
+  var MORPH_CAT = [
+    ["품사", ["명사", "동사", "형용사", "부사", "전치사", "접속사", "대명사", "관사", "감탄사", "불변화사", "수사", "고유명사", "접미사", "접두사", "의문사"]],
+    ["어간", ["칼", "니팔", "피엘", "푸알", "히트파엘", "히필", "호팔", "히쉬타펠", "폴렐", "폴랄", "필펠"]],
+    ["시제", ["현재", "미완료", "미래", "부정과거", "제2부정과거", "완료", "과거완료"]],
+    ["시상", ["완료", "미완료", "명령", "부정사", "분사", "청유", "지시", "바브연속", "연계", "절대"]],
+    ["태", ["능동", "중간", "수동", "중수동", "디포넌트"]],
+    ["법", ["직설", "가정", "명령", "부정사", "분사", "기원", "희구"]],
+    ["인칭", ["1인칭", "2인칭", "3인칭", "1인", "2인", "3인"]],
+    ["성", ["남성", "여성", "중성", "공성"]],
+    ["수", ["단수", "복수", "양수"]],
+    ["격", ["주격", "속격", "여격", "대격", "호격", "연계형", "절대형"]]
+  ];
+  function decodeMorph(g, isH) {
+    var toks = String(g || "").split(/[\s,·]+/).filter(Boolean), used = {}, out = [];
+    MORPH_CAT.forEach(function (cat) {
+      if (isH && cat[0] === "시제") return;
+      if (!isH && (cat[0] === "어간" || cat[0] === "시상")) return;
+      var hit = toks.filter(function (x) { return cat[1].indexOf(x) >= 0 && !used[x]; });
+      hit.forEach(function (x) { used[x] = 1; });
+      if (hit.length) out.push([cat[0], hit.join(" ")]);
+    });
+    var rest = toks.filter(function (x) { return !used[x]; });
+    if (rest.length) out.push(["기타", rest.join(" ")]);
+    return out;
+  }
+  // 파싱 요소별 뜻풀이 — 문법적 사실만 기술(신학적 함의는 넣지 않음)
+  var MORPH_SENSE = {
+    // 히브리 어간
+    "칼": "기본형·능동 — 주어가 직접 하는 행동",
+    "니팔": "수동·재귀 — 주어가 그 행동을 당하거나 스스로 함",
+    "피엘": "강조·집중 — 행동을 강하게 하거나 반복함",
+    "푸알": "피엘의 수동 — 강조된 행동을 당함",
+    "히트파엘": "재귀·상호 — 자신에게 하거나 서로 함",
+    "히필": "사역 — 남에게 ~하게 함",
+    "호팔": "히필의 수동 — ~하게 됨을 당함",
+    "폴렐": "어근 반복형 — 피엘에 준함",
+    "폴랄": "어근 반복형의 수동 — 푸알에 준함",
+    "필펠": "어근 반복형 — 반복·지속",
+    // 히브리 시상
+    "완료": "이미 일어난 일로 봄(완결된 사건)",
+    "미완료": "아직 끝나지 않은 일 — 진행·반복·미래",
+    "분사": "진행·상태 — '~하는 중', '~하는 자'(명사처럼)",
+    "청유": "권유·다짐 — '~하자', '~하리라'",
+    "지시": "3인칭 명령 — '~하게 하라'",
+    "부정사": "동사의 명사형 — '~하는 것', 목적·수단",
+    "바브연속": "앞 사건에 이어짐 — 이야기 진행",
+    "연계": "뒤 단어와 묶임 — '~의'",
+    "절대": "독립형 — 강조를 위해 겹쳐 쓰기도 함",
+    // 헬라 시제
+    "현재": "계속·반복되는 행동",
+    "미래": "앞으로 있을 일",
+    "부정과거": "사건 자체를 하나로 봄(시점·완료 강조 아님)",
+    "제2부정과거": "부정과거의 다른 형태 — 뜻은 같음",
+    "과거완료": "과거 어느 시점에 이미 끝나 있던 일",
+    // 태
+    "능동": "주어가 행함",
+    "중간": "주어 자신과 관련되게 행함",
+    "수동": "주어가 당함",
+    "중수동": "중간·수동 형태가 같음 — 문맥으로 구분",
+    "디포넌트": "형태는 중간·수동, 뜻은 능동",
+    // 법
+    "직설": "사실 진술",
+    "가정": "가능·조건·권유",
+    "명령": "명령·요청",
+    "기원": "바람·소원",
+    "희구": "바람·소원",
+    // 격
+    "주격": "문장의 주어",
+    "속격": "소유·기원·관계 — '~의'",
+    "여격": "간접목적·수단·장소 — '~에게', '~로'",
+    "대격": "직접목적 — '~을/를'",
+    "호격": "부름 — '~여'",
+    "연계형": "뒤 단어와 묶임 — '~의'",
+    "절대형": "독립된 기본 형태",
+    // 수
+    "복수": "주어·대상이 둘 이상",
+    "양수": "둘(쌍)을 가리킴"
+  };
+  var MORPH_CAVEAT = "문법은 문맥을 이기지 못합니다. 문맥에 따라 달라질 수 있습니다.";
+  function senseHTML(rows) {
+    var seen = {}, out = "";
+    rows.forEach(function (r) {
+      String(r[1]).split(/\s+/).forEach(function (term) {
+        if (!term || seen[term] || !MORPH_SENSE[term]) return;
+        seen[term] = 1;
+        out += "<div class='sp-sensr'><b>" + esc(term) + "</b> — " + esc(MORPH_SENSE[term]) + "</div>";
+      });
+    });
+    if (!out) return "";
+    return "<div class='sp-sense'><div class='sp-senshd'>파싱의 뜻</div>" + out
+      + "<div class='sp-cav'>" + esc(MORPH_CAVEAT) + "</div></div>";
+  }
+  function infoLoading() { $("#spISub").textContent = iSt.code || ""; $("#spIBody").innerHTML = "<div class='sp-iempty'>불러오는 중…</div>"; }
+
+  // 원어(스트롱) 단어 클릭 — 같은 절 원전분해 토큰을 찾아 문법까지 통합
   function openLexInfo(code, word) {
-    $("#spISub").textContent = code || "";
-    $("#spIBody").innerHTML = "<div class='sp-iw'>" + esc(word) + "</div><div class='sp-iref'>" + esc(code) + " · 불러오는 중…</div>";
-    BV().lexGet(code, function (txt) {
-      var body = txt ? String(txt).replace("^", "<br>") : "<span style='color:#93a096'>이 단어의 원어 뜻 정보가 없습니다.</span>";
-      showInfo(word, bookLabel() + " " + (chap + 1) + (st.sel ? ":" + st.sel : ""), [["스트롱", esc(code), "sp-icode"], ["뜻", body]]);
+    iSt = { code: code, word: word, ref: bookLabel() + " " + (chap + 1) + (st.sel ? ":" + st.sel : ""), tok: null, lex: null, tab: iSt.tab || "mean" };   // 보던 탭 유지
+    infoLoading();
+    ensureWj(function () {
+      if (iSt.code !== code) return;
+      var toks = (wjData && wjData.verses && wjData.verses[String(st.sel)]) || [];
+      for (var i = 0; i < toks.length; i++) { if (toks[i].c === code) { iSt.tok = toks[i]; break; } }
+      BV().lexGet(code, function (raw) { if (iSt.code !== code) return; iSt.lex = lexParse(raw); infoRender(); });
     });
   }
+  // 원전분해 토큰 클릭
   function openWjInfo(v, i) {
-    var toks = (wjData && wjData.verses && wjData.verses[String(v)]) || []; var t = toks[i]; if (!t) return;
-    var rows = [["원어", esc(t.w)]];
-    if (t.l) rows.push(["기본형", esc(t.l) + (t.p ? " <span style='color:#93a096'>" + esc(t.p) + "</span>" : "")]);
-    if (t.m && t.m !== "_") rows.push(["뜻", esc(t.m)]);
-    if (t.g) rows.push(["문법", esc(t.g)]);
-    if (t.c) rows.push(["스트롱", "<span class='sp-icode' style='cursor:pointer;text-decoration:underline' data-code='" + esc(t.c) + "'>" + esc(t.c) + "</span>"]);
-    showInfo(t.w, bookLabel() + " " + (chap + 1) + ":" + v, rows);
-    var cc = $("#spIBody .sp-icode[data-code]"); if (cc) cc.onclick = function () { openLexInfo(cc.getAttribute("data-code"), t.w); };
+    var toks = (wjData && wjData.verses && wjData.verses[String(v)]) || [], t = toks[i];
+    if (!t) return;
+    iSt = { code: t.c || null, word: t.w, ref: bookLabel() + " " + (chap + 1) + ":" + v, tok: t, lex: null, tab: iSt.tab || "mean" };   // 보던 탭 유지
+    infoLoading();
+    if (!t.c) { infoRender(); return; }
+    BV().lexGet(t.c, function (raw) { if (iSt.tok !== t) return; iSt.lex = lexParse(raw); infoRender(); });
+  }
+  function infoRender() {
+    var lx = iSt.lex, tok = iSt.tok, code = iSt.code;
+    var isH = !!(code && code.charAt(0) === "H");
+    $("#spISub").textContent = iSt.ref + (code ? " · " + code : "");
+    var orig = (lx && lx.h) || (tok && tok.w) || iSt.word;
+    var trans = (tok && tok.p) || (lx && lx.t) || "";
+    var tabs = [["mean", "뜻"], ["gram", "문법"], ["dict", "사전"], ["occ", "용례"]];
+    var h = "<div class='sp-ihead'><span class='sp-iorig'>" + esc(orig) + "</span>"
+      + (trans ? "<span class='sp-itr'><b>" + esc(trans) + "</b></span>" : "") + "</div>"
+      + (iSt.word && iSt.word !== orig ? "<div class='sp-iwd'>본문 <b>" + esc(iSt.word) + "</b></div>" : "<div class='sp-iwd'></div>")
+      + "<div class='sp-itabs'>";
+    tabs.forEach(function (t) { h += "<button class='sp-itab" + (t[0] === iSt.tab ? " on" : "") + "' data-it='" + t[0] + "'>" + t[1] + "</button>"; });
+    h += "</div><div class='sp-itc' id='spIT'></div>";   // 헤더·탭은 고정, 내용만 스크롤
+    var body = $("#spIBody");
+    body.innerHTML = h;
+    body.querySelector(".sp-itabs").onclick = function (e) {
+      var b = e.target.closest ? e.target.closest(".sp-itab") : null; if (!b) return;
+      iSt.tab = b.getAttribute("data-it"); infoRender();
+    };
+    infoTab(isH);
+  }
+  function tblHTML(rows) {
+    if (!rows.length) return "";
+    return "<div class='sp-itbl'>" + rows.map(function (r) {
+      return "<div class='sp-itr2'><span class='sp-itk'>" + esc(r[0]) + "</span><span class='sp-itv'>" + r[1] + "</span></div>";
+    }).join("") + "</div>";
+  }
+  function infoTab(isH) {
+    var el = $("#spIT"); if (!el) return;
+    var lx = iSt.lex, tok = iSt.tok, code = iSt.code;
+    if (iSt.tab === "mean") {
+      var rows = [];
+      if (tok && tok.m && tok.m !== "_") rows.push(["이 구절", esc(tok.m)]);
+      if (tok && tok.l) rows.push(["기본형", esc(tok.l)]);
+      if (lx && lx.t) rows.push(["음역", esc(lx.t)]);
+      if (code) rows.push(["스트롱", "<span class='sp-icode'>" + esc(code) + "</span>"]);
+      el.innerHTML = (lx && lx.g ? "<div class='sp-idef'>" + esc(lx.g) + "</div>" : "")
+        + tblHTML(rows)
+        + (lx ? "" : "<div class='sp-iempty'>이 단어의 원어사전 정보가 없습니다.</div>");
+      return;
+    }
+    if (iSt.tab === "gram") {
+      if (!tok || !tok.g) { el.innerHTML = "<div class='sp-iempty'>이 단어의 문법 정보가 없습니다.<br>원전분해 데이터를 불러오면 표시됩니다.</div>"; return; }
+      var morph = decodeMorph(tok.g, isH), rs = [];
+      if (tok.l) rs.push(["기본형", esc(tok.l)]);
+      morph.forEach(function (r) { rs.push([r[0], esc(r[1])]); });
+      el.innerHTML = tblHTML(rs) + senseHTML(morph)
+        + "<div class='sp-iocn' style='margin:9px 0 0'>파싱 원문 · " + esc(tok.g) + "</div>";
+      return;
+    }
+    if (iSt.tab === "dict") {
+      if (!lx || !lx.body) { el.innerHTML = "<div class='sp-iempty'>사전 해설이 없습니다.</div>"; return; }
+      el.innerHTML = "<div class='sp-idict clip' id='spIDict'>" + lx.body + "</div><button class='sp-imore' id='spIMore'>&#9662; 해설 더 보기</button>";
+      var mb = $("#spIMore");
+      if (mb) mb.onclick = function () { var d = $("#spIDict"); var clip = d.classList.toggle("clip"); mb.innerHTML = clip ? "&#9662; 해설 더 보기" : "&#9652; 접기"; };
+      return;
+    }
+    renderOcc(el);
+  }
+
+  /* ---------- 용례 (스트롱 역색인) ---------- */
+  function flushIdx(ok) { var q = idxWait; idxWait = []; idxBusy = false; q.forEach(function (f) { f(ok); }); }
+  function buildLexIdx(cb) {
+    if (LEXIDX) { cb(true); return; }
+    idxWait.push(cb);
+    if (idxBusy) return;
+    if (!BV().wonjeonAll) { flushIdx(false); return; }
+    idxBusy = true;
+    var idx = {};
+    BV().wonjeonAll(function (rec) {
+      var b = rec.book | 0, c = rec.chap | 0, vs = rec.verses || {};
+      for (var v in vs) {
+        var toks = vs[v] || [], key = b * 1000000 + c * 1000 + (+v);
+        for (var i = 0; i < toks.length; i++) {
+          var cd = toks[i].c; if (!cd) continue;
+          var arr = idx[cd] || (idx[cd] = []);
+          if (arr[arr.length - 1] !== key) arr.push(key);   // 같은 절 중복 제거
+        }
+      }
+    }, function (ok) { LEXIDX = ok ? idx : null; flushIdx(ok); });
+  }
+  // 용례 본문 역본: 형광 표시를 위해 스트롱판(개역개정S) 우선
+  function occVersion() {
+    var av = (BV().versions ? BV().versions() : []) || [];
+    if (av.indexOf("개역개정S") >= 0) return "개역개정S";
+    for (var i = 0; i < av.length; i++) { if (/S$/.test(av[i])) return av[i]; }
+    return st.cols[0] || BV().curVersion || "";
+  }
+  // 해당 스트롱 코드 조각만 형광 표시
+  function occHTML(vtext, code) {
+    var s = String(vtext || "");
+    if (s.indexOf("<W") < 0) return esc(s);
+    var re = /([^<]*)<W([HG]\d+[a-z]?)>/g, m, out = "", last = 0;
+    while ((m = re.exec(s)) !== null) {
+      if (m[2] === code) {
+        var raw = m[1], lead = raw.match(/^\s*/)[0], tail = raw.match(/\s*$/)[0];
+        var core = raw.slice(lead.length, raw.length - tail.length);
+        out += esc(lead) + (core ? "<mark class='oc'>" + esc(core) + "</mark>" : "") + esc(tail);
+      } else out += esc(m[1]);
+      last = re.lastIndex;
+    }
+    if (last < s.length) out += esc(s.slice(last));
+    return out;
+  }
+  function bnoToCur(cur, bno) {
+    for (var i = 0; i < cur.length; i++) { if ((cur[i].no != null ? cur[i].no : i + 1) === bno) return i; }
+    return -1;
+  }
+  function renderOcc(el) {
+    var code = iSt.code;
+    if (!code) { el.innerHTML = "<div class='sp-iempty'>스트롱 코드가 없어 용례를 찾을 수 없습니다.</div>"; return; }
+    el.innerHTML = "<div class='sp-iocn'>용례 색인 준비 중…</div>";
+    buildLexIdx(function (ok) {
+      if (iSt.tab !== "occ" || iSt.code !== code) return;      // 그 사이 다른 단어·탭으로 이동
+      if (!ok) { el.innerHTML = "<div class='sp-iempty'>용례를 보려면 <b>원전분해</b> 데이터가 필요합니다.<br>성경뷰어 옵션 → ＋불러오기로 먼저 임포트하세요.</div>"; return; }
+      var keys = (LEXIDX && LEXIDX[code]) || [];
+      if (!keys.length) { el.innerHTML = "<div class='sp-iocn'>이 단어의 용례를 찾지 못했습니다.</div>"; return; }
+      var vname = occVersion();
+      getData(vname, function (d) {
+        if (iSt.tab !== "occ" || iSt.code !== code) return;
+        var bs = (d && d.books) || [];
+        if (!bs.length) { el.innerHTML = "<div class='sp-iempty'>용례 본문 역본을 불러오지 못했습니다.</div>"; return; }
+        var map = {}; bs.forEach(function (bk, i) { map[bk.no != null ? bk.no : (i + 1)] = i; });
+        var cur = books(), show = keys.slice(0, OCC_MAX);
+        var h = "<div class='sp-iocn'>전체 <b>" + keys.length + "절</b>에 나옴"
+          + (keys.length > show.length ? " · 처음 " + show.length + "절 표시" : "") + " · " + esc(vname) + "</div>";
+        show.forEach(function (k) {
+          var bno = Math.floor(k / 1000000), c = Math.floor((k % 1000000) / 1000), v = k % 1000;
+          var bi = map[bno]; if (bi == null) return;
+          var bk = bs[bi], chs = bk && bk.chapters;
+          var vt = (chs && chs[c - 1] && chs[c - 1][v - 1]) || "";
+          var ab = (bk && (bk.abbr || bk.name)) || bno;
+          h += "<div class='sp-ocr' data-b='" + bnoToCur(cur, bno) + "' data-c='" + (c - 1) + "' data-v='" + v + "'>"
+            + "<span class='sp-ocref'>" + esc(ab) + " " + c + ":" + v + "</span>"
+            + "<span class='sp-octx'>" + occHTML(vt, code) + "</span></div>";
+        });
+        el.innerHTML = h;
+        el.querySelectorAll(".sp-ocr").forEach(function (it) {
+          it.onclick = function () { var b = +it.getAttribute("data-b"); if (b < 0) { toast("현재 번역본에 없는 책입니다"); return; } gotoPassage(b, +it.getAttribute("data-c"), +it.getAttribute("data-v")); };
+        });
+      });
+    });
   }
 
   /* ---------- 탭 ---------- */

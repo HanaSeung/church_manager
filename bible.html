@@ -1200,6 +1200,15 @@
         r.onerror = function () { cb(null); };
       } catch (e) { cb(null); }
     }
+    // 원전분해 전체 순회 (스트롱 용례 색인 구축용) — 커서 1회 패스
+    function wonjeonAll(onRec, done) {
+      if (!LEXDB) { done && done(false); return; }
+      try {
+        var r = LEXDB.transaction('wonjeon', 'readonly').objectStore('wonjeon').openCursor();
+        r.onsuccess = function () { var c = r.result; if (!c) { done && done(true); return; } try { onRec(c.value); } catch (e) {} c.continue(); };
+        r.onerror = function () { done && done(false); };
+      } catch (e) { done && done(false); }
+    }
     function delWonjeon(cb) {
       WONJEON_AVAILABLE = false;
       try { localStorage.removeItem('bibleHasWonjeon'); } catch (e) {}
@@ -1879,6 +1888,7 @@
       getComm: getCommChapter,
       commNames: function () { return COMM_NAMES.slice(); },
       getWonjeon: getWonjeonChapter,
+      wonjeonAll: wonjeonAll,
       ensureWonjeon: ensureWonjeon,
       gotoRef: function (b, c, v) { showChapter(b, c, v); }
     };

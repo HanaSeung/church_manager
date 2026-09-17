@@ -1,4 +1,4 @@
-const CACHE = 'church-manager-v302';
+const CACHE = 'church-manager-v303';
 const ASSETS = [
   'index.html',
   'Sortable.min.js',
