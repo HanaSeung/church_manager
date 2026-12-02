@@ -1,4 +1,4 @@
-const CACHE = 'church-manager-v306';
+const CACHE = 'church-manager-v314';
 const ASSETS = [
   'index.html',
   'Sortable.min.js',
@@ -21,7 +21,8 @@ const ASSETS = [
   'expense.html',
   'budget.html',
   'stats.html',
-  'report.html'
+  'report.html',
+  'receipt.html'
 ];
 
 self.addEventListener('install', (e) => {

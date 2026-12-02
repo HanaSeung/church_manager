@@ -170,6 +170,23 @@ service cloud.firestore {
     // 성도 생성 시 트랜잭션으로 lastNo 증가. 성도 생성 권한(재정담당 3단계)과 동일.
     match /counters/{docId} { allow read, write: if isFinance(); }
 
+    // ===== 기부금영수증 =====
+    // receiptConfig: 교회 기본정보(church) · 첨부 서류 이미지(att_*). 재정담당 이상.
+    match /receiptConfig/{id} { allow read, write: if isFinance(); }
+    // receipts: 발급대장. 문서 id = `${연도}_${헌금인 memberId}`.
+    //   holderName = 영수증 명의, scope = 합산 범위(self/spouse/family), included = 합산된 사람과 금액.
+    //   ★ 주민등록번호는 저장하지 않는다. 허용한 필드 외에는 쓸 수 없게 규칙으로도 막는다.
+    //   삭제는 관리자만 — 발급 기록은 5년 보관 대상이다.
+    match /receipts/{id} {
+      allow read: if isFinance();
+      allow create, update: if isFinance()
+        && request.resource.data.keys().hasOnly(
+             ['year', 'seq', 'serial', 'memberId', 'memberNo', 'name', 'amount', 'printCount',
+              'holderName', 'scope', 'included', 'includedIds',
+              'issuedAt', 'issuedBy', 'reissuedAt', 'reissuedBy']);
+      allow delete: if isAdmin();
+    }
+
     // ===== 변경 로그 =====
     // 재정 데이터(offerings/expenses)의 변경 내역. 로컬 사본을 증분 동기화하는 데 쓴다.
     // 읽기: 재정담당이 '내 마지막 동기화 이후'만 조회한다.
