@@ -363,7 +363,7 @@
         <button type="button" class="ppbtn" data-pp="q3">3분기</button>
         <button type="button" class="ppbtn" data-pp="q4">4분기</button>
       </div>
-      <div class="pplab" style="margin-top:10px;">월 <span class="sub">(달력 기준)</span></div>
+      <div class="pplab" style="margin-top:10px;">월 <span class="sub">(달력 기준 · Ctrl+클릭: 여러 달)</span></div>
       <div class="ppgrid g4" id="ppMonths"></div>
       <div style="display:flex; gap:8px; margin-top:12px;">
         <button id="ppCancel" style="flex:1; height:44px; border:1px solid var(--line); background:#fff; color:var(--text); border-radius:8px; font-size:15px; cursor:pointer;">취소</button>
@@ -467,6 +467,7 @@
   // ----- 상태 -----
   let me = { uid: null, level: 1 };
   let config = null;
+  let catParents = { income: [], expense: [] };   // 드롭다운의 부모(대·중분류) 줄: { path, leafIdx[] } — 검색 필터용
   let incomeNodes = [];   // 수입 항목 노드(전 연도). 날짜의 회계연도로 걸러 드롭다운 구성.
   let expenseNodes = [];  // 지출 항목 노드(전 연도). expense.html에서 관리.
   let members = [];
@@ -530,7 +531,9 @@
     if (!y || !m) return currentFY();
     return m <= closeMonth ? y : y + 1;
   }
-  // 노드(현재 연도) → 들여쓰기 옵션 + 말단 목록. 부모(자식 있음)는 선택 불가 제목 줄.
+  // 노드(현재 연도) → 들여쓰기 옵션 + 말단 목록 + 부모 목록.
+  //   맨 위 '전체항목'(value="all")과 부모(value="p"+번호)는 '검색 전용'이다 — 목록을 거르는 데만 쓴다.
+  //   저장은 말단(value=말단 번호)만 된다. 부모에 저장하면 집계가 이중으로 잡히므로 save()가 막는다.
   function buildIncomeTreeOptions(nodes) {
     const codeNum = (c) => Number(String(c).replace(/[^0-9]/g, '')) || 0;
     const childrenOf = (pid) => nodes
@@ -538,32 +541,39 @@
       .sort((a, b) => codeNum(a.code) - codeNum(b.code));
     const hasChild = {}; nodes.forEach((n) => { if (n.parentId) hasChild[n.parentId] = true; });
     const IND = '\u00A0\u00A0\u00A0\u00A0\u00A0\u00A0';
-    const leaves = [], opts = [];
+    const leaves = [], parents = [], opts = ['<option value="all">전체항목</option>'];
+    // walk 는 그 가지 아래 말단 번호들을 돌려준다 → 부모가 '하위 항목 전체'를 알게 된다.
     const walk = (pid, level, anc) => {
+      const mine = [];
       childrenOf(pid).forEach((n) => {
         const chain = anc.concat(n.name || '');
         const indent = IND.repeat(level - 1);
         if (hasChild[n.id]) {
-          opts.push(`<option disabled style="color:var(--hint);">${indent}${esc(n.name || '')}</option>`);
-          walk(n.id, level + 1, chain);
+          const p = { path: chain.join(' › '), leafIdx: [] };
+          opts.push(`<option value="p${parents.length}" style="color:var(--hint);">${indent}${esc(n.name || '')}</option>`);
+          parents.push(p);
+          p.leafIdx = walk(n.id, level + 1, chain);
+          mine.push(...p.leafIdx);
         } else {
           const idx = leaves.length;
+          mine.push(idx);
           leaves.push({ c1: chain[0] || '', c2: chain[1] || '', c3: chain[2] || '', code: n.code || '' });
           opts.push(`<option value="${idx}">${indent}·\u00A0${esc(n.name || '')}</option>`);
         }
       });
+      return mine;
     };
     walk(null, 1, []);
-    return { opts, leaves };
+    return { opts, leaves, parents };
   }
-  // 입력 날짜가 속한 회계연도의 세트로 수입 드롭다운 구성 (B안: 들여쓰기, 부모는 선택 불가)
+  // 입력 날짜가 속한 회계연도의 세트로 수입 드롭다운 구성 (B안: 들여쓰기)
   function refreshIncomeCats() {
     const fy = fiscalYearOf($('inDate') ? $('inDate').value : '');
-    const { opts, leaves } = buildIncomeTreeOptions(incomeNodes.filter((n) => Number(n.fy) === fy));
-    config.income = leaves;
+    const { opts, leaves, parents } = buildIncomeTreeOptions(incomeNodes.filter((n) => Number(n.fy) === fy));
+    config.income = leaves; catParents.income = parents;
     if (leaves.length) {
       $('incCat').innerHTML = opts.join('');
-      $('incCat').value = '0';   // 첫 말단 항목 기본 선택(부모 줄은 선택 불가)
+      $('incCat').value = 'all';   // 기본 '전체항목' — 목록은 기간 전체, 입력하려면 말단 항목을 고른다
     } else {
       $('incCat').innerHTML = `<option value="">(${fy}년도 항목 없음)</option>`;
     }
@@ -625,14 +635,14 @@
     refreshExpenseCats();
     updateCode();
   }
-  // 입력 날짜가 속한 회계연도의 세트로 지출 드롭다운 구성 (수입과 동일: 들여쓰기, 부모는 선택 불가)
+  // 입력 날짜가 속한 회계연도의 세트로 지출 드롭다운 구성 (수입과 동일: 들여쓰기)
   function refreshExpenseCats() {
     const fy = fiscalYearOf($('inDate') ? $('inDate').value : '');
-    const { opts, leaves } = buildIncomeTreeOptions(expenseNodes.filter((n) => Number(n.fy) === fy));
-    config.expense = leaves;
+    const { opts, leaves, parents } = buildIncomeTreeOptions(expenseNodes.filter((n) => Number(n.fy) === fy));
+    config.expense = leaves; catParents.expense = parents;
     if (leaves.length) {
       $('expCat').innerHTML = opts.join('');
-      $('expCat').value = '0';   // 첫 말단 항목 기본 선택(부모 줄은 선택 불가)
+      $('expCat').value = 'all';   // 기본 '전체항목' (수입과 동일)
     } else {
       $('expCat').innerHTML = `<option value="">(${fy}년도 항목 없음)</option>`;
     }
@@ -648,8 +658,9 @@
   // 닫힌 칸에는 선택한 항목의 '이름만' 표시(들여쓰기·표식 없이)
   function updateIncFace() {
     const it = config.income[+$('incCat').value];
-    $('incCatText').textContent = it ? (it.c3 || it.c2 || it.c1 || '–')
-      : ($('incCat').options[0] ? $('incCat').options[0].textContent : '–');
+    // 말단이 아니면('전체항목'·대분류 등) 선택된 줄의 글자를 그대로 보여준다 (들여쓰기는 trim 으로 제거)
+    const sel = $('incCat').selectedOptions[0];
+    $('incCatText').textContent = it ? (it.c3 || it.c2 || it.c1 || '–') : (sel ? sel.textContent.trim() : '–');
     applyCarryOverUI();
   }
   // 이월 항목이면 이름/배우자 줄을 비우고 잠금(사람이 낸 헌금이 아니므로)
@@ -669,8 +680,8 @@
   }
   function updateExpFace() {
     const it = config.expense[+$('expCat').value];
-    $('expCatText').textContent = it ? (it.c3 || it.c2 || it.c1 || '–')
-      : ($('expCat').options[0] ? $('expCat').options[0].textContent : '–');
+    const sel = $('expCat').selectedOptions[0];
+    $('expCatText').textContent = it ? (it.c3 || it.c2 || it.c1 || '–') : (sel ? sel.textContent.trim() : '–');
   }
 
   // 연동 성도의 등록 배우자 이름을 배우자칸에 채움(배우자 미등록이면 비움 → 직접 입력)
@@ -817,15 +828,16 @@
     if (!amount) return showMsg('금액을 입력하세요.');
     // 항목 역매핑 실패 상태에서 저장하면 엉뚱한 항목으로 덮어써진다. 반드시 차단.
     if (catMiss) return showMsg('항목을 다시 선택한 뒤 저장하세요.');
+    // '전체항목'·대분류·중분류는 검색 전용이다. 말단 항목이 아니면 저장하지 않는다(부모에 저장하면 이중 집계).
+    const it = curTab === 'inc' ? config.income[+$('incCat').value] : config.expense[+$('expCat').value];
+    if (!it) return showMsg('항목선택이 잘못되었습니다');
     // '이월' 대분류(전기이월 등)는 명부 연동 없이 저장 허용 (사람이 낸 헌금이 아님)
-    if (curTab === 'inc' && !linked && !isCarryOver(config.income[+$('incCat').value])) {
+    if (curTab === 'inc' && !linked && !isCarryOver(it)) {
       return showMsg('이름을 입력하고 Enter로 검색해 명부와 연동하세요.');
     }
     const btn = $('saveBtn'); btn.disabled = true; btn.textContent = '저장 중…';
     try {
       if (curTab === 'inc') {
-        const it = config.income[+$('incCat').value];
-        if (!it) throw { message: '헌금 항목을 선택하세요.' };
         const payload = {
           type: 'income', date, week: weekLabel(date),
           c1: it.c1, c2: it.c2 || '', c3: it.c3 || '', catPath: pathOf(it), code: it.code || '',
@@ -854,8 +866,6 @@
           await localPut('offerings', { id: ref.id, ...payload });
         }
       } else {
-        const it = config.expense[+$('expCat').value];
-        if (!it) throw { message: '지출 항목을 선택하세요.' };
         const payload = {
           type: 'expense', date, week: weekLabel(date),
           c1: it.c1, c2: it.c2 || '', c3: it.c3 || '', catPath: pathOf(it), code: it.code || '',
@@ -927,6 +937,7 @@
     $('editBanner').classList.remove('hide');
     $('saveBtn').textContent = '수정 저장';
     // (항목 미발견 경고는 setCatMiss()의 #catMissMsg 가 전담 — 저장도 함께 차단된다)
+    rerenderList();   // 폼에 채운 항목·이름이 곧 검색 조건이다 → 목록도 그 조건으로 맞춘다
     $('formSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -959,6 +970,7 @@
     $('editBanner').classList.remove('hide');
     $('saveBtn').textContent = '수정 저장';
     // (항목 미발견 경고는 setCatMiss()의 #catMissMsg 가 전담 — 저장도 함께 차단된다)
+    rerenderList();   // 폼에 채운 항목·이름이 곧 검색 조건이다 → 목록도 그 조건으로 맞춘다
     $('formSec').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
@@ -1088,22 +1100,49 @@
     $('viewGroup').classList.toggle('on', v === 'group');
     renderIncList(lastIncRows);
   }
-  // 날짜순 뷰 필터: 입력 폼의 '헌금 항목' 선택으로 조회기간 내 기록을 거른다.
-  // (항목별 뷰는 전체 유지. 매칭은 저장 문서의 code → 이름경로(catPath) 순으로 판별)
-  function incDateFilter(rows) {
-    const it = config.income[+$('incCat').value];
-    if (!it) return rows;
-    const code = it.code || '', want = catKey(pathOf(it));
-    return rows.filter((r) => (code && (r.code || '') === code) ||
-      catKey(r.catPath || [r.c1, r.c2, r.c3].filter(Boolean).join(' › ')) === want);
+  // ----- 목록 검색 필터 (수입·지출 공용, 수입은 날짜순·항목별 뷰 모두) -----
+  // 조회기간은 loadList 가 이미 걸렀다. 여기서는 입력 폼의 '항목'·'이름' 칸을 검색 조건으로 겹친다(AND).
+  //   항목: 전체항목 = 조건 없음 / 말단 = 그 항목 / 대·중분류 = 하위 말단 전체.
+  //         매칭은 저장 문서의 code → 이름경로(catPath) 2단 규칙. 대·중분류는 '경로가 그 분류로 시작'도 인정한다
+  //         (다른 회기의 기록은 하위 항목 이름·코드가 달라도 같은 분류 아래면 잡히도록).
+  //   이름: 칸에 값이 있을 때만 부분 일치. 수입 = 이름·배우자, 지출 = 청구인.
+  function listFilter(rows) {
+    const inc = curTab === 'inc';
+    const kind = inc ? 'income' : 'expense';
+    const v = $(inc ? 'incCat' : 'expCat').value;
+    const par = v[0] === 'p' ? catParents[kind][+v.slice(1)] : null;
+    const leaf = /^\d+$/.test(v) ? config[kind][+v] : null;   // 말단만 숫자 value ('all'·'p0'·'' 은 말단이 아니다)
+    const its = par ? par.leafIdx.map((i) => config[kind][i]) : (leaf ? [leaf] : null);
+    if (its) {
+      const codes = new Set(its.map((it) => it.code || '').filter(Boolean));
+      const paths = new Set(its.map((it) => catKey(pathOf(it))));
+      const pre = par ? catKey(par.path + ' › ') : null;
+      rows = rows.filter((r) => {
+        if (r.code && codes.has(r.code)) return true;
+        const k = catKey(r.catPath || [r.c1, r.c2, r.c3].filter(Boolean).join(' › '));
+        return paths.has(k) || (!!pre && k.startsWith(pre));
+      });
+    }
+    const q = catKey($(inc ? 'incName' : 'expClaimName').value);
+    if (q) {
+      rows = rows.filter((r) => inc
+        ? (catKey(r.memberName).includes(q) || catKey(r.spouseName).includes(q))
+        : catKey(r.claimantName).includes(q));
+    }
+    return rows;
+  }
+  // 조회 없이 '지금 가진 기간 자료'에 검색 조건만 다시 적용한다 (항목·이름을 바꿨을 때).
+  function rerenderList() {
+    if (curTab === 'inc') renderIncList(lastIncRows);
+    else if (curTab === 'exp') renderExpList(lastExpRows);
   }
   function renderIncList(rows) {
     const box = $('listRows');
-    if (incView !== 'group') rows = incDateFilter(rows);
-    // 합계는 화면에 보이는 행 기준 (날짜순=선택 항목만, 항목별=전체)
+    rows = listFilter(rows);
+    // 건수·합계는 화면에 보이는 행(검색 결과) 기준
     const sum = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
     $('listSum').textContent = `${rows.length}건 · ${wonFmt(sum)}원`;
-    if (!rows.length) { box.innerHTML = '<div class="empty">이 기간에 선택한 항목의 기록이 없습니다.</div>'; return; }
+    if (!rows.length) { box.innerHTML = '<div class="empty">검색 조건에 맞는 기록이 없습니다.</div>'; return; }
     box.innerHTML = incView === 'group' ? incGroupTable(rows) : incTable(rows);
     box.querySelectorAll('[data-edit]').forEach((b) => { b.onclick = () => startEditInc(b.getAttribute('data-edit')); });
     const memoMap = {}; rows.forEach((r) => { if (r.memo) memoMap[r.id] = r.memo; });
@@ -1183,6 +1222,11 @@
   }
   function renderExpList(rows) {
     const box = $('listRows');
+    rows = listFilter(rows);
+    // 건수·합계는 화면에 보이는 행(검색 결과) 기준 (수입과 동일)
+    const sum = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
+    $('listSum').textContent = `${rows.length}건 · ${wonFmt(sum)}원`;
+    if (!rows.length) { box.innerHTML = '<div class="empty">검색 조건에 맞는 기록이 없습니다.</div>'; return; }
     box.innerHTML = expTable(rows);
     box.querySelectorAll('[data-edit]').forEach((b) => { b.onclick = () => startEditExp(b.getAttribute('data-edit')); });
     const memoMap = {}; rows.forEach((r) => { if (r.memo) memoMap[r.id] = r.memo; });
@@ -1260,11 +1304,23 @@
     document.querySelectorAll('#periodModal .ppbtn[data-pp]').forEach((b) => {
       const kind = b.getAttribute('data-pp');
       if (kind === 'none') return;
-      b.onclick = () => {
+      b.onclick = (e) => {
         const mi = Number(b.getAttribute('data-mi'));
-        ppSel = ppRangeOf(kind, mi);
-        ppClearOn();
-        b.classList.add('on');
+        // 월 버튼을 Ctrl(맥은 ⌘)+클릭하면 이미 선택된 범위를 그 달까지 늘리거나 줄인다 — 연속된 달만 된다.
+        //   선택보다 앞 달을 누르면 시작을 그 달로 당기고, 그 외에는 끝을 그 달로 옮긴다. 사이 달은 모두 포함.
+        //   (조회기간이 '시작일~종료일' 하나라서 떨어진 달만 고를 수는 없다.)
+        if (kind === 'mon' && (e.ctrlKey || e.metaKey) && ppSel) {
+          ppSel = mi < ppSel.i0 ? { i0: mi, i1: ppSel.i1 } : { i0: ppSel.i0, i1: mi };
+          ppClearOn();
+          document.querySelectorAll('#periodModal .ppbtn.mo').forEach((x) => {
+            const i = Number(x.getAttribute('data-mi'));
+            x.classList.toggle('on', i >= ppSel.i0 && i <= ppSel.i1);
+          });
+        } else {
+          ppSel = ppRangeOf(kind, mi);
+          ppClearOn();
+          b.classList.add('on');
+        }
         ppShowRange();
       };
     });
@@ -1274,7 +1330,9 @@
     const years = [...new Set([...incomeNodes, ...expenseNodes]
       .map((n) => Number(n.fy)).filter(Boolean))].sort((a, b) => b - a);
     if (!years.length) years.push(currentFY());
-    const cur = years.includes(currentFY()) ? currentFY() : years[0];
+    // 마지막으로 [적용]한 회기로 연다 (localStorage 'cm_fin_fy', report.html 과 공유). 목록에 없으면 현재 회기.
+    const saved = Number(localStorage.getItem('cm_fin_fy'));
+    const cur = years.includes(saved) ? saved : (years.includes(currentFY()) ? currentFY() : years[0]);
     $('ppFySel').innerHTML = years.map((y) =>
       `<option value="${y}"${y === cur ? ' selected' : ''}>${y} 회기</option>`).join('');
     ppSetFy(cur);
@@ -1283,6 +1341,7 @@
   function closePeriodPick() { $('periodModal').style.display = 'none'; }
   function applyPeriodPick() {
     if (!ppSel) { alert('범위를 선택하세요.'); return; }
+    localStorage.setItem('cm_fin_fy', String(ppFy));   // [적용]한 회기만 기억한다 (바꿔 보고 취소한 것은 기억하지 않음)
     const r = fyRange(ppFy, ppSel.i0, ppSel.i1);
     $('fromDate').value = r.from;
     $('toDate').value = r.to;
@@ -1301,16 +1360,15 @@
       //   (문서에 fy 는 없다. 예전 where('date',…) 쿼리와 똑같이 날짜 범위로 거른다.)
       let rows = await localRange(coll, from, to);
       rows.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : -idCmp(a, b)));
-      const sum = rows.reduce((s, r) => s + (Number(r.amount) || 0), 0);
-      $('listSum').textContent = `${rows.length}건 · ${wonFmt(sum)}원`;
-      if (!rows.length) { box.innerHTML = '<div class="empty">이 기간에 기록이 없습니다.</div>'; return; }
-      if (curTab === 'inc') {
-        lastIncRows = rows;
-        renderIncList(rows);
-      } else {
-        lastExpRows = rows;
-        renderExpList(rows);
+      // 기간 자료를 먼저 기억한다 — 0건이어도. (안 그러면 항목·이름을 바꿀 때 예전 기간의 자료가 다시 그려진다)
+      if (curTab === 'inc') lastIncRows = rows; else lastExpRows = rows;
+      if (!rows.length) {
+        $('listSum').textContent = '0건 · 0원';
+        box.innerHTML = '<div class="empty">이 기간에 기록이 없습니다.</div>';
+        return;
       }
+      // 건수·합계·표는 렌더 함수가 검색 조건(항목·이름)을 적용해 그린다.
+      rerenderList();
     } catch (e) { box.innerHTML = `<div class="empty">불러오지 못했습니다.<br>(${esc(e.code || e.message)})</div>`; }
   }
   async function delRec(coll, id) {
@@ -1785,15 +1843,17 @@
 
     document.querySelectorAll('.tab').forEach((el) => { el.onclick = () => setTab(el.dataset.tab); });
     $('backBtn').onclick = () => { location.href = 'index.html'; };
-    $('inDate').addEventListener('change', () => { $('weekBadge').textContent = $('inDate').value ? weekLabel($('inDate').value) : '–'; refreshIncomeCats(); refreshExpenseCats(); if (curTab === 'inc' && incView !== 'group' && lastIncRows.length) renderIncList(lastIncRows); });
-    $('incCat').addEventListener('change', () => { setCatMiss(false); updateCode(); updateIncFace(); if (curTab === 'inc' && incView !== 'group') renderIncList(lastIncRows); });
-    $('expCat').addEventListener('change', () => { setCatMiss(false); updateCode(); updateExpFace(); });
-    $('incName').addEventListener('input', onNameEdit);
-    $('incName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doNameSearch(); if (linked) $('inAmount').focus(); } });
-    $('incSearchBtn').addEventListener('click', doNameSearch);
-    $('expClaimName').addEventListener('input', onClaimEdit);
-    $('expClaimName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doClaimSearch(); if (claimant) $('expPayee').focus(); } });
-    $('expClaimSearchBtn').addEventListener('click', doClaimSearch);
+    $('inDate').addEventListener('change', () => { $('weekBadge').textContent = $('inDate').value ? weekLabel($('inDate').value) : '–'; refreshIncomeCats(); refreshExpenseCats(); rerenderList(); });
+    // 항목·이름 칸은 입력값이면서 목록의 검색 조건이다 → 바뀌면 목록에 다시 적용한다(rerenderList).
+    //   이름은 Enter·[검색]·다 지웠을 때만 적용한다. 글자마다 적용하면 한글 조합 중에 목록이 깜빡인다.
+    $('incCat').addEventListener('change', () => { setCatMiss(false); updateCode(); updateIncFace(); rerenderList(); });
+    $('expCat').addEventListener('change', () => { setCatMiss(false); updateCode(); updateExpFace(); rerenderList(); });
+    $('incName').addEventListener('input', () => { onNameEdit(); if (!$('incName').value.trim()) rerenderList(); });
+    $('incName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doNameSearch(); rerenderList(); if (linked) $('inAmount').focus(); } });
+    $('incSearchBtn').addEventListener('click', () => { doNameSearch(); rerenderList(); });
+    $('expClaimName').addEventListener('input', () => { onClaimEdit(); if (!$('expClaimName').value.trim()) rerenderList(); });
+    $('expClaimName').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); doClaimSearch(); rerenderList(); if (claimant) $('expPayee').focus(); } });
+    $('expClaimSearchBtn').addEventListener('click', () => { doClaimSearch(); rerenderList(); });
     $('inAmount').addEventListener('keydown', async (e) => { if (e.key === 'Enter') { e.preventDefault(); if (await save()) { if (curTab === 'inc') $('incName').focus(); } } });
     $('spouseChk').addEventListener('change', toggleSpouse);
     $('inAmount').addEventListener('input', () => { const n = onlyNum($('inAmount').value); $('inAmount').value = n ? wonFmt(n) : ''; });
@@ -1813,7 +1873,8 @@
       resetForm();
       const t = toYMD(new Date());
       $('inDate').value = t; $('weekBadge').textContent = weekLabel(t);
-      refreshIncomeCats();
+      refreshIncomeCats(); refreshExpenseCats();
+      rerenderList();   // 폼을 비웠으니 목록의 검색 조건도 풀린다
     };
     $('searchBtn').onclick = loadList;
     $('periodPickBtn').onclick = openPeriodPick;

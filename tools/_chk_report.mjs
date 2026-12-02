@@ -482,10 +482,21 @@
     document.querySelectorAll('#periodModal .ppbtn[data-pp]').forEach((b) => {
       const kind = b.getAttribute('data-pp');
       if (kind === 'none') return;
-      b.onclick = () => {
-        ppSel = ppRangeOf(kind, Number(b.getAttribute('data-mi')));
+      b.onclick = (e) => {
+        const mi = Number(b.getAttribute('data-mi'));
         document.querySelectorAll('#periodModal .ppbtn').forEach((x) => x.classList.remove('on'));
-        b.classList.add('on');
+        // 월 버튼을 Ctrl(맥은 ⌘)+클릭하면 이미 선택된 범위를 그 달까지 늘리거나 줄인다 — 연속된 달만 된다.
+        //   선택보다 앞 달을 누르면 시작을 그 달로 당기고, 그 외에는 끝을 그 달로 옮긴다. (offering.html 과 같은 규칙)
+        if (kind === 'mon' && (e.ctrlKey || e.metaKey) && ppSel) {
+          ppSel = mi < ppSel.i0 ? { i0: mi, i1: ppSel.i1 } : { i0: ppSel.i0, i1: mi };
+          document.querySelectorAll('#periodModal .ppbtn.mo').forEach((x) => {
+            const i = Number(x.getAttribute('data-mi'));
+            x.classList.toggle('on', i >= ppSel.i0 && i <= ppSel.i1);
+          });
+        } else {
+          ppSel = ppRangeOf(kind, mi);
+          b.classList.add('on');
+        }
         ppShowRange();
       };
     });
@@ -504,7 +515,9 @@
   function openPeriodPick() {
     const ys = [...new Set(nodes.map((c) => Number(c.fy)).filter(Boolean))].sort((a, b) => b - a);
     if (!ys.length) ys.push(curFY);
-    const cur = ys.includes(curFY) ? curFY : ys[0];
+    // 마지막으로 [적용]한 회기로 연다 (localStorage 'cm_fin_fy', offering.html 과 공유). 목록에 없으면 상단 회기.
+    const saved = Number(localStorage.getItem('cm_fin_fy'));
+    const cur = ys.includes(saved) ? saved : (ys.includes(curFY) ? curFY : ys[0]);
     $('ppFySel').innerHTML = ys.map((y) => `<option value="${y}"${y === cur ? ' selected' : ''}>${y} 회기</option>`).join('');
     ppSetFy(cur);
     $('periodModal').style.display = 'flex';
@@ -512,6 +525,7 @@
   function closePeriodPick() { $('periodModal').style.display = 'none'; }
   async function applyPeriodPick() {
     if (!ppSel) { alert('범위를 선택하세요.'); return; }
+    localStorage.setItem('cm_fin_fy', String(ppFy));   // [적용]한 회기만 기억한다 (offering.html 과 공유)
     const r = fyRangeIdx(ppFy, ppSel.i0, ppSel.i1);
     $('fromD').value = r.from;
     $('toD').value = r.to;
